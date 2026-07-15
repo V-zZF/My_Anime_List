@@ -1,0 +1,30 @@
+# 编译产物
+anime-server.exe
+*.exe
+
+# Go
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+vendor/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# 运行时数据
+anime.db
+posters/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

@@ -14,7 +14,7 @@ import (
 )
 
 // 版本号（每次迭代递增）
-const appVersion = "1.1.0"
+const appVersion = "1.1.1"
 
 //go:embed frontend/dist
 var embeddedDist embed.FS

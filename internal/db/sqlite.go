@@ -224,19 +224,19 @@ func ShiftPositionsForWatchDate(category, watchDate string) error {
 
 // CompactPositions 删除后压缩同分类 position（消除空位）
 func CompactPositions(category string) error {
-	rows, err := DB.Query(
+	tx, err := DB.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+
+	rows, err := tx.Query(
 		"SELECT id FROM anime WHERE category = ? ORDER BY position ASC", category,
 	)
 	if err != nil {
 		return err
 	}
 	defer rows.Close()
-
-	tx, err := DB.Begin()
-	if err != nil {
-		return err
-	}
-	defer tx.Rollback()
 
 	i := 0
 	for rows.Next() {

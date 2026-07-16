@@ -47,12 +47,12 @@ export default function SortableCard({ anime, onClick, disabled = false }: Sorta
       ref={setNodeRef}
       variants={cardItem}
       initial="hidden"
-      animate="visible"
+      animate={isDragging ? { opacity: 0 } : "visible"}
       exit="exit"
       whileHover={disabled ? { y: -4, transition: { duration: 0.2, ease: 'easeOut' } } : undefined}
       whileTap={disabled ? { scale: 0.97 } : undefined}
       style={style}
-      className={`relative ${isDragging ? 'opacity-0' : ''}`}
+      className="relative"
     >
       {/* 拖拽手柄（编辑模式下显示，仅此处可拖拽） */}
       {!disabled && (

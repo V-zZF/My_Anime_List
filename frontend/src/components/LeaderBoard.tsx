@@ -60,10 +60,10 @@ function SortableLeaderItem({ anime, index, onEdit, disabled }: SortableLeaderIt
       onClick={() => {
         if (disabled) onEdit(anime);
       }}
+      animate={isDragging ? { opacity: 0 } : undefined}
       className={`bg-white rounded-card overflow-hidden shadow-leaderboard hover:shadow-leaderboard-hover
                  flex items-stretch transition-shadow relative
-                 ${disabled ? 'cursor-pointer' : ''}
-                 ${isDragging ? 'opacity-0' : ''}`}
+                 ${disabled ? 'cursor-pointer' : ''}`}
     >
       {/* 拖拽手柄（编辑模式下显示，仅此处可拖拽） */}
       {!disabled && (

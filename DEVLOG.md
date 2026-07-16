@@ -189,11 +189,30 @@
 ### 待办
 - 无
 
+## 2026-07-16 — v1.1.1
+
+### Bug 修复：分类保存卡死
+- **症状**：编辑番剧分类后点保存，按钮一直转圈，系统卡死
+- **根因**：`internal/db/sqlite.go` `CompactPositions()` 死锁
+  - `SetMaxOpenConns(1)` 只有一条连接
+  - 函数先 `DB.Query()` 打开 rows 占住连接，再 `DB.Begin()` 等连接 → 同 goroutine 死锁
+- **修复**：先 `DB.Begin()` 启动事务，再 `tx.Query()` 查询，读写在同一事务内完成
+- **影响范围**：仅改分类时触发（`anime.go` 有 `if existing.Category != oldCategory` 守卫）
+
+### Bug 修复：排序模式原位卡片不消失
+- **症状**：排序编辑模式拖动卡片时，原位卡片仍可见（应消失，只保留跟随光标的克隆体）
+- **根因**：`SortableCard.tsx` CSS 类 `opacity-0` 被 Framer Motion `animate="visible"` 内联 `opacity: 1` 覆盖
+- **修复**：`animate` 改为动态值 `animate={isDragging ? { opacity: 0 } : "visible"}`
+- **附带修复**：`LeaderBoard.tsx` 同样改为 `animate={isDragging ? { opacity: 0 } : undefined}`
+
+### 版本号
+- v1.1.0 → **v1.1.1**（package.json / main.go / App.tsx 页脚）
+
 ### 版本
-- **当前版本：v1.0.0**（MAL 独立项目，重新编号）
-  - `frontend/package.json` → `"version": "1.0.0"`
-  - `main.go` → `const appVersion = "1.0.0"`（启动日志 + `/api/version` 端点）
-  - `App.tsx` 页脚 → `Made by VzZF · v1.0.0`
+- **当前版本：v1.1.1**
+  - `frontend/package.json` → `"version": "1.1.1"`
+  - `main.go` → `const appVersion = "1.1.1"`（启动日志 + `/api/version` 端点）
+  - `App.tsx` 页脚 → `Made by VzZF · v1.1.1`
 
 ### 备注
 - 端口：2233

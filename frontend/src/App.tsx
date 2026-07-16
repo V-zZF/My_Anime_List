@@ -343,7 +343,7 @@ export default function App() {
 
             {/* 页脚署名 */}
             <footer className="text-center py-6 pb-24">
-              <span className="text-xs text-[#C7C7CC]">Made by VzZF · v1.2.0</span>
+              <span className="text-xs text-[#C7C7CC]">Made by VzZF · v1.2.1</span>
             </footer>
           </motion.div>
         )}

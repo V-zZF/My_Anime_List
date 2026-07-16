@@ -58,6 +58,7 @@ CREATE TABLE IF NOT EXISTS anime (
     note             TEXT    NOT NULL DEFAULT '',
     poster           TEXT    NOT NULL DEFAULT '',
     watch_date       TEXT    NOT NULL DEFAULT '',
+    play_link        TEXT    NOT NULL DEFAULT '',
     position         INTEGER NOT NULL DEFAULT 0,
     created_at       TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))
 );
@@ -79,6 +80,7 @@ type Anime struct {
     Note      string `json:"note"`
     Poster    string `json:"poster"`
     WatchDate string `json:"watch_date"`
+    PlayLink  string `json:"play_link"`
     Position  int    `json:"position"`
     CreatedAt string `json:"created_at"`
 }
@@ -95,6 +97,7 @@ interface Anime {
   note: string;
   poster: string;   // 海报文件名（空字符串 = 无海报）
   watch_date: string; // 观看年月 YYYY-MM，空字符串 = 未设置
+  play_link: string;
   position: number;   // 排序位置，越小越靠前
   created_at: string;
 }

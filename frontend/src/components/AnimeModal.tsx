@@ -48,6 +48,7 @@ export default function AnimeModal({
   const [category, setCategory] = useState('wantwatch');
   const [rating, setRating] = useState(0);
   const [note, setNote] = useState('');
+  const [playLink, setPlayLink] = useState('');
   const [poster, setPoster] = useState('');
   const [watchDate, setWatchDate] = useState('');
   const [saving, setSaving] = useState(false);
@@ -71,6 +72,7 @@ export default function AnimeModal({
         setCategory(anime.category);
         setRating(anime.rating);
         setNote(anime.note);
+        setPlayLink(anime.play_link || '');
         setPoster(anime.poster);
         setWatchDate(anime.watch_date || '');
       } else {
@@ -79,6 +81,7 @@ export default function AnimeModal({
         setCategory('wantwatch');
         setRating(0);
         setNote('');
+        setPlayLink('');
         setPoster('');
         setWatchDate('');
       }
@@ -112,6 +115,7 @@ export default function AnimeModal({
         note: note.trim(),
         poster,
         watch_date: watchDate,
+        play_link: playLink.trim(),
       });
       onClose();
     } catch {
@@ -340,6 +344,24 @@ export default function AnimeModal({
                 <div className="text-right text-xs text-apple-gray mt-1">
                   {note.length}/500
                 </div>
+              </div>
+
+              {/* 播放链接 */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                  播放链接
+                </label>
+                <input
+                  type="url"
+                  value={playLink}
+                  onChange={(e) => setPlayLink(e.target.value)}
+                  placeholder="输入播放链接（如 https://...）"
+                  maxLength={2000}
+                  className="w-full px-4 py-2.5 rounded-input bg-primary-50/50
+                             text-sm text-gray-800 placeholder:text-[#C7C7CC]
+                             focus:outline-none focus:bg-white focus:ring-1 focus:ring-primary/30
+                             transition-colors"
+                />
               </div>
             </div>
 

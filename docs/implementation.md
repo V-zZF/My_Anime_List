@@ -313,6 +313,32 @@ curl -X DELETE http://localhost:2233/api/anime/1
 
 ---
 
+## 阶段 11：播放链接 + 短评气泡
+
+**目标**：新增播放链接字段，短评改为点击评分弹出气泡；版本 v1.1.1 → v1.2.0
+
+**前置依赖**：阶段 10（拖拽重构完成）
+
+### 任务清单
+
+- [x] 数据库 migration：添加 `play_link` 字段
+- [x] Go model + handler：增加 `PlayLink` 字段与校验
+- [x] 前端 types.ts：增加 `play_link` 类型
+- [x] AnimeCard：海报右下角粉色圆形播放按钮（有链接时显示），评分数字可点击弹出短评气泡
+- [x] AnimeModal：新增「播放链接」URL 输入框
+- [x] 版本号 v1.1.1 → v1.2.0
+- [x] 文档更新：requirements + tech-spec + design-guide + api-spec + implementation + CLAUDE.md
+
+### 验收标准
+
+1. 添加/编辑番剧时可填写播放链接，保存后卡片海报右下角显示粉色 ▶ 圆形按钮
+2. 有短评的卡片，点击评分数字弹出白色圆角气泡显示短评，点击外部关闭
+3. 无播放链接时按钮不显示，无短评时点击评分无气泡
+4. 弹窗中「播放链接」输入框正常工作
+5. tsc 零报错、vite build 成功、go build 成功
+
+---
+
 ## 里程碑总览
 
 ```
@@ -327,4 +353,5 @@ curl -X DELETE http://localhost:2233/api/anime/1
 阶段 8  ✅ 排序修复 + 排行榜 + 文档补全
 阶段 9  ✅ 拖动排序 + UI 优化
 阶段 10 ✅ 拖拽重构 + 长按激活 + 排行榜拖拽 + 评分加「分」
+阶段 11 ✅ 播放链接 + 短评气泡
 ```

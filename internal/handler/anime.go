@@ -92,6 +92,7 @@ func CreateAnime(w http.ResponseWriter, r *http.Request) {
 		Note      string `json:"note"`
 		Poster    string `json:"poster"`
 		WatchDate string `json:"watch_date"`
+		PlayLink  string `json:"play_link"`
 		Position  int    `json:"position"`
 	}
 
@@ -126,6 +127,11 @@ func CreateAnime(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, "观看年月格式错误，应为 YYYY-MM（如 2026-07）")
 		return
 	}
+	input.PlayLink = strings.TrimSpace(input.PlayLink)
+	if input.PlayLink != "" && !validPlayLink(input.PlayLink) {
+		fail(w, http.StatusBadRequest, "播放链接必须以 http:// 或 https:// 开头，最长 2000 字符")
+		return
+	}
 
 	// 计算主页 position
 	var homePos int
@@ -148,6 +154,7 @@ func CreateAnime(w http.ResponseWriter, r *http.Request) {
 		Note:                input.Note,
 		Poster:              input.Poster,
 		WatchDate:           input.WatchDate,
+		PlayLink:            input.PlayLink,
 		Position:            homePos,
 		LeaderboardPosition: leaderPos,
 	}
@@ -198,6 +205,7 @@ func UpdateAnime(w http.ResponseWriter, r *http.Request) {
 		Note      *string `json:"note"`
 		Poster    *string `json:"poster"`
 		WatchDate *string `json:"watch_date"`
+		PlayLink  *string `json:"play_link"`
 		Position  *int    `json:"position"`
 	}
 
@@ -244,6 +252,14 @@ func UpdateAnime(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		existing.Note = *input.Note
+	}
+	if input.PlayLink != nil {
+		link := strings.TrimSpace(*input.PlayLink)
+		if link != "" && !validPlayLink(link) {
+			fail(w, http.StatusBadRequest, "播放链接必须以 http:// 或 https:// 开头，最长 2000 字符")
+			return
+		}
+		existing.PlayLink = link
 	}
 	if input.Poster != nil {
 		existing.Poster = *input.Poster
@@ -521,6 +537,14 @@ func RenamePosterForTitle(oldFilename, title string) string {
 }
 
 // ========== 校验函数 ==========
+
+// validPlayLink 校验播放链接格式：可为空，非空时必须以 http:// 或 https:// 开头，最长 2000 字符
+func validPlayLink(s string) bool {
+	if len(s) > 2000 {
+		return false
+	}
+	return strings.HasPrefix(s, "http://") || strings.HasPrefix(s, "https://")
+}
 
 func validWatchDate(s string) bool {
 	if len(s) != 7 {

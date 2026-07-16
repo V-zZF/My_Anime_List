@@ -64,7 +64,7 @@ npm run dev                     # 启动 Vite 开发服务器 (:5173)
 | App | [App.tsx](frontend/src/App.tsx) | 主应用壳：状态管理、视图切换、分类筛选、弹窗、FAB |
 | NavBar | [frontend/src/components/NavBar.tsx](frontend/src/components/NavBar.tsx) | 毛玻璃导航栏：分类标签切换 + 编辑模式切换 + 排行榜入口，支持普通/排行榜双模式 |
 | SortableCard | [frontend/src/components/SortableCard.tsx](frontend/src/components/SortableCard.tsx) | 可拖拽卡片容器：封装 @dnd-kit `useSortable` + Framer Motion 入场/退场 |
-| AnimeCard | [frontend/src/components/AnimeCard.tsx](frontend/src/components/AnimeCard.tsx) | 卡片纯展示：海报 + 片名(2行) + 纯数字评分 + 短评(2行) + 观看日期 |
+| AnimeCard | [frontend/src/components/AnimeCard.tsx](frontend/src/components/AnimeCard.tsx) | 卡片纯展示：海报 + 片名(2行) + 纯数字评分(可点击查看短评气泡) + 播放按钮(右下角粉色圆形) + 观看日期 |
 | AnimeModal | [frontend/src/components/AnimeModal.tsx](frontend/src/components/AnimeModal.tsx) | 添加/编辑弹窗（桌面：弹性缩放，移动端：Bottom Sheet） |
 | LeaderBoard | [frontend/src/components/LeaderBoard.tsx](frontend/src/components/LeaderBoard.tsx) | 评分排行榜：纵向列表、排序切换、排名标记、独立 fetch、同分拖拽排序（使用 position） |
 | RatingCircle | [frontend/src/components/RatingCircle.tsx](frontend/src/components/RatingCircle.tsx) | SVG 评分环 + count-up 动画（仅弹窗内使用） |
@@ -97,6 +97,7 @@ npm run dev                     # 启动 Vite 开发服务器 (:5173)
 ## 评分显示
 
 - 卡片/排行榜：纯整数数字 + "分"（如 `8分`），颜色用 `getRatingColor()` 映射
+- 短评：点击评分数字弹出气泡展示（Framer Motion 淡入淡出），点击外部关闭
 - 未评分显示 `--`（不加"分"）
 - 弹窗内：保留 `RatingCircle` SVG 圆环（评分预览用）
 

@@ -1,5 +1,31 @@
 # 开发日志
 
+## 2026-07-16 — v1.2.0 播放链接 + 短评气泡
+
+### 新功能：播放链接
+- 数据库新增 `play_link TEXT NOT NULL DEFAULT ''` 列（ALTER TABLE + CREATE TABLE）
+- Go model 新增 `PlayLink` 字段（`json:"play_link"`）
+- API handler 新增 `play_link` 字段输入和校验（非空时须以 `http://` 或 `https://` 开头，最长 2000 字符）
+- 前端 AnimeCard：
+  - 有播放链接的卡片，海报右下角显示粉色圆形 ▶ 播放按钮
+  - 按钮 hover 放大 + 阴影加深
+  - 点击播放按钮通过 `e.stopPropagation()` 阻止冒泡，`<a target="_blank">` 新标签页打开
+- 前端 AnimeModal：新增「播放链接」输入框（`<input type="url">`，放在短评下方）
+
+### 短评交互优化
+- 短评不再直接显示在卡片上，改为点击评分数字弹出气泡展示
+- 气泡：白色圆角卡片 + 小三角指示器，Framer Motion 淡入淡出（opacity + scale, 150ms）
+- 点击气泡外部或再次点击评分关闭气泡
+- 无短评的卡片点击评分无反应
+
+### 版本号
+- v1.1.1 → **v1.2.0**（package.json / main.go / App.tsx 页脚）
+
+### 待办
+- 无
+
+---
+
 ## 2026-07-13
 
 ### 完成

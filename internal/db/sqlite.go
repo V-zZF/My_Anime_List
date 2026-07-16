@@ -34,6 +34,7 @@ func Init(dbPath string) error {
 	DB.Exec("ALTER TABLE anime ADD COLUMN watch_date TEXT NOT NULL DEFAULT ''")
 	DB.Exec("ALTER TABLE anime ADD COLUMN position INTEGER NOT NULL DEFAULT 0")
 	DB.Exec("ALTER TABLE anime ADD COLUMN leaderboard_position INTEGER NOT NULL DEFAULT 0")
+	DB.Exec("ALTER TABLE anime ADD COLUMN play_link TEXT NOT NULL DEFAULT ''")
 
 	return nil
 }
@@ -49,6 +50,7 @@ func createTable() error {
 			note                 TEXT    NOT NULL DEFAULT '',
 			poster               TEXT    NOT NULL DEFAULT '',
 			watch_date           TEXT    NOT NULL DEFAULT '',
+			play_link            TEXT    NOT NULL DEFAULT '',
 			position             INTEGER NOT NULL DEFAULT 0,
 			leaderboard_position INTEGER NOT NULL DEFAULT 0,
 			created_at           TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))
@@ -68,20 +70,20 @@ func Close() {
 // ========== 基础 CRUD 函数 ==========
 
 // 全字段扫描列表（用于 SELECT 查询）
-const listQuery = "SELECT id, title, category, rating, note, poster, watch_date, position, leaderboard_position, created_at FROM anime"
-const getQuery = "SELECT id, title, category, rating, note, poster, watch_date, position, leaderboard_position, created_at FROM anime WHERE id = ?"
+const listQuery = "SELECT id, title, category, rating, note, poster, watch_date, play_link, position, leaderboard_position, created_at FROM anime"
+const getQuery = "SELECT id, title, category, rating, note, poster, watch_date, play_link, position, leaderboard_position, created_at FROM anime WHERE id = ?"
 
 func scanAnime(rows *sql.Rows) (*model.Anime, error) {
 	var a model.Anime
 	err := rows.Scan(&a.ID, &a.Title, &a.Category, &a.Rating, &a.Note, &a.Poster, &a.WatchDate,
-		&a.Position, &a.LeaderboardPosition, &a.CreatedAt)
+		&a.PlayLink, &a.Position, &a.LeaderboardPosition, &a.CreatedAt)
 	return &a, err
 }
 
 func scanAnimeRow(row *sql.Row) (*model.Anime, error) {
 	var a model.Anime
 	err := row.Scan(&a.ID, &a.Title, &a.Category, &a.Rating, &a.Note, &a.Poster, &a.WatchDate,
-		&a.Position, &a.LeaderboardPosition, &a.CreatedAt)
+		&a.PlayLink, &a.Position, &a.LeaderboardPosition, &a.CreatedAt)
 	if err == sql.ErrNoRows {
 		return nil, nil
 	}
@@ -124,8 +126,8 @@ func GetAnime(id int64) (*model.Anime, error) {
 // CreateAnime 创建番剧
 func CreateAnime(a *model.Anime) (int64, error) {
 	result, err := DB.Exec(
-		"INSERT INTO anime (title, category, rating, note, poster, watch_date, position, leaderboard_position) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-		a.Title, a.Category, a.Rating, a.Note, a.Poster, a.WatchDate, a.Position, a.LeaderboardPosition,
+		"INSERT INTO anime (title, category, rating, note, poster, watch_date, play_link, position, leaderboard_position) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+		a.Title, a.Category, a.Rating, a.Note, a.Poster, a.WatchDate, a.PlayLink, a.Position, a.LeaderboardPosition,
 	)
 	if err != nil {
 		return 0, err
@@ -136,8 +138,8 @@ func CreateAnime(a *model.Anime) (int64, error) {
 // UpdateAnime 更新番剧所有字段
 func UpdateAnime(id int64, a *model.Anime) error {
 	_, err := DB.Exec(
-		"UPDATE anime SET title=?, category=?, rating=?, note=?, poster=?, watch_date=?, position=?, leaderboard_position=? WHERE id=?",
-		a.Title, a.Category, a.Rating, a.Note, a.Poster, a.WatchDate, a.Position, a.LeaderboardPosition, id,
+		"UPDATE anime SET title=?, category=?, rating=?, note=?, poster=?, watch_date=?, play_link=?, position=?, leaderboard_position=? WHERE id=?",
+		a.Title, a.Category, a.Rating, a.Note, a.Poster, a.WatchDate, a.PlayLink, a.Position, a.LeaderboardPosition, id,
 	)
 	return err
 }

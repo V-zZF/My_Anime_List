@@ -92,6 +92,7 @@ GET /api/anime?category={category}
       "category": "watched",
       "rating": 9,
       "note": "神作不解释",
+      "play_link": "",
       "poster": "abc123.jpg",
       "watch_date": "2026-07",
       "position": 0,
@@ -125,6 +126,7 @@ GET /api/anime/{id}
     "category": "watched",
     "rating": 9,
     "note": "神作不解释",
+    "play_link": "",
     "poster": "abc123.jpg",
     "watch_date": "2026-07",
     "position": 0,
@@ -149,6 +151,7 @@ Content-Type: application/json
   "category": "watching",
   "rating": 8,
   "note": "第一季看完，继续追",
+  "play_link": "",
   "watch_date": "2026-07"
 }
 ```
@@ -161,6 +164,7 @@ Content-Type: application/json
 | category | string | 是 | — | `watched` / `watching` / `wantwatch` |
 | rating | int | 否 | 0 | 1-10，0 表示未评分 |
 | note | string | 否 | "" | 短评，最长 500 字符 |
+| play_link | string | 否 | "" | 播放链接，须以 http:// 或 https:// 开头，最长 2000 字符 |
 | poster | string | 否 | "" | 海报文件名（由上传接口返回） |
 | watch_date | string | 否 | "" | 观看年月，格式 YYYY-MM（如 2026-07） |
 
@@ -174,6 +178,7 @@ Content-Type: application/json
     "category": "watching",
     "rating": 8,
     "note": "第一季看完，继续追",
+    "play_link": "",
     "poster": "",
     "watch_date": "2026-07",
     "position": 0,
@@ -198,7 +203,8 @@ Content-Type: application/json
   "title": "进击的巨人 最终季",
   "category": "watched",
   "rating": 10,
-  "note": "完结撒花 🎉"
+  "note": "完结撒花 🎉",
+  "play_link": ""
 }
 ```
 
